@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Setup guide · Agentic CTF</title>
+<meta name="description" content="Agentic CTF: a two-day GDG On Campus CVR workshop on building and attacking AI agents, Dec 22–23, 2026.">
+<link rel="stylesheet" href="style.css">
+<script src="config.js"></script>
+</head>
+<body>
+<header><div class="wrap"><a class="brand" href="index.html">Agentic CTF</a><nav><a href="index.html">Home</a><a href="setup.html" aria-current="page">Setup guide</a><a href="preread.html">Pre-read</a><a href="rules.html">Rules</a><a href="faq.html">FAQ</a></nav></div></header>
+<main class="wrap">
+<h1>Setup guide</h1>
+<p class="lead">Get to <strong>setup verified</strong> by Sunday 20 December. It takes about 20 minutes. Windows steps first; macOS and Linux notes follow each step.</p>
+<div class="note">Stuck? Ask in the <a data-link="help" href="#">help group</a>. There is also a one-hour setup clinic in the lab 2 to 3 days before Day 1.</div>
+<h2>1. Install Python and VS Code</h2>
+<ol>
+<li>Install <strong>Python 3.10 or newer</strong> from <a href="https://www.python.org/downloads/">python.org</a>. On Windows, tick <em>Add python.exe to PATH</em> in the installer.</li>
+<li>Install <a href="https://code.visualstudio.com/">VS Code</a> and its Python extension.</li>
+<li>Check it worked: open PowerShell (macOS/Linux: Terminal) and run <code>python --version</code> (macOS/Linux: <code>python3 --version</code>).</li>
+</ol>
+<h2>2. Create your Gemini API key</h2>
+<ol>
+<li>Go to <a href="https://aistudio.google.com/">Google AI Studio</a> and sign in with a <strong>personal Gmail</strong>. College Google accounts often have AI Studio turned off.</li>
+<li>Choose <em>Get API key</em>, then <em>Create API key</em>, and copy it. Treat it like a password.</li>
+</ol>
+<h2>3. Get the starter folder</h2>
+<p>With Git:</p>
+<pre><code>git clone https://github.com/Muzaffar-codes07/agent-day1
+cd agent-day1</code></pre>
+<p>No Git? Open the <a data-link="starter" href="#">starter repo</a>, choose <em>Code → Download ZIP</em>, unzip it and open the folder in a terminal.</p>
+<h2>4. Add your key</h2>
+<p>Windows: <code>Copy-Item .env.example .env</code> · macOS/Linux: <code>cp .env.example .env</code></p>
+<p>Open <code>.env</code> in VS Code and paste your key after <code>GOOGLE_API_KEY=</code>. Never share or commit this file.</p>
+<h2>5. Register and get your setup code</h2>
+<p><a class="btn" data-link="platform" href="#">Register</a> Sign in with Google, enter your roll number, and open your Team page. It shows your 6-character <strong>setup code</strong>.</p>
+<h2>6. Run the setup check</h2>
+<p>Inside the <code>agent-day1</code> folder:</p>
+<pre><code>.\check.ps1 24B81A05MA K7Q2XM</code></pre>
+<p>macOS/Linux: <code>./check.sh 24B81A05MA K7Q2XM</code>. Use your own roll number and code. The first run installs packages and takes a few minutes.</p>
+<p>You should see four <code>[PASS]</code> lines and <code>Setup verified</code>. Your API key never leaves your laptop.</p>
+<h3>If something fails</h3>
+<div class="table"><table><thead><tr><th>You see</th><th>Fix</th></tr></thead><tbody><tr><td><code>[FAIL] Python</code></td><td>Install Python 3.10 or newer from python.org and tick <em>Add python.exe to PATH</em></td></tr><tr><td><code>[FAIL] Gemini API key</code></td><td>Copy <code>.env.example</code> to <code>.env</code> and paste your AI Studio key</td></tr><tr><td><code>key rejected</code></td><td>Create a new key in AI Studio with a <strong>personal</strong> Gmail</td></tr><tr><td><code>quota hit</code></td><td>Wait a minute and run again</td></tr><tr><td><code>no internet</code></td><td>Check your connection</td></tr><tr><td><code>Roll number or setup code is wrong</code></td><td>Copy both again from your Team page</td></tr><tr><td><code>Platform not live yet</code></td><td>Your laptop is fine; run again after registration opens</td></tr><tr><td><code>running scripts is disabled</code></td><td>Run <code>powershell -ExecutionPolicy Bypass -File .\check.ps1 ROLL CODE</code></td></tr></tbody></table></div>
+</main>
+<footer><div class="wrap">GDG On Campus CVR · Agentic AI team and Cybersecurity team · CB Lab, 1st floor · Dec 22–23, 2026</div></footer>
+</body>
+</html>
