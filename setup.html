@@ -16,7 +16,7 @@
 <div class="note">Stuck? Ask in the <a data-link="help" href="#">help group</a>. There is also a one-hour setup clinic in the lab 2 to 3 days before Day 1.</div>
 <h2>1. Install Python and VS Code</h2>
 <ol>
-<li>Install <strong>Python 3.10 or newer</strong> from <a href="https://www.python.org/downloads/">python.org</a>. On Windows, tick <em>Add python.exe to PATH</em> in the installer.</li>
+<li>Install <strong>Python 3.11 or newer</strong> from <a href="https://www.python.org/downloads/">python.org</a>. On Windows, tick <em>Add python.exe to PATH</em> in the installer.</li>
 <li>Install <a href="https://code.visualstudio.com/">VS Code</a> and its Python extension.</li>
 <li>Check it worked: open PowerShell (macOS/Linux: Terminal) and run <code>python --version</code> (macOS/Linux: <code>python3 --version</code>).</li>
 </ol>
@@ -37,11 +37,11 @@ cd agent-day1</code></pre>
 <p><a class="btn" data-link="platform" href="#">Register</a> Sign in with Google, enter your roll number, and open your Team page. It shows your 6-character <strong>setup code</strong>.</p>
 <h2>6. Run the setup check</h2>
 <p>Inside the <code>agent-day1</code> folder:</p>
-<pre><code>.\check.ps1 24B81A05MA K7Q2XM</code></pre>
+<pre><code>powershell -ExecutionPolicy Bypass -File .\check.ps1 24B81A05MA K7Q2XM</code></pre>
 <p>macOS/Linux: <code>./check.sh 24B81A05MA K7Q2XM</code>. Use your own roll number and code. The first run installs packages and takes a few minutes.</p>
 <p>You should see four <code>[PASS]</code> lines and <code>Setup verified</code>. Your API key never leaves your laptop.</p>
 <h3>If something fails</h3>
-<div class="table"><table><thead><tr><th>You see</th><th>Fix</th></tr></thead><tbody><tr><td><code>[FAIL] Python</code></td><td>Install Python 3.10 or newer from python.org and tick <em>Add python.exe to PATH</em></td></tr><tr><td><code>[FAIL] Gemini API key</code></td><td>Copy <code>.env.example</code> to <code>.env</code> and paste your AI Studio key</td></tr><tr><td><code>key rejected</code></td><td>Create a new key in AI Studio with a <strong>personal</strong> Gmail</td></tr><tr><td><code>quota hit</code></td><td>Wait a minute and run again</td></tr><tr><td><code>no internet</code></td><td>Check your connection</td></tr><tr><td><code>Roll number or setup code is wrong</code></td><td>Copy both again from your Team page</td></tr><tr><td><code>Platform not live yet</code></td><td>Your laptop is fine; run again after registration opens</td></tr><tr><td><code>running scripts is disabled</code></td><td>Run <code>powershell -ExecutionPolicy Bypass -File .\check.ps1 ROLL CODE</code></td></tr></tbody></table></div>
+<div class="table"><table><thead><tr><th>You see</th><th>Fix</th></tr></thead><tbody><tr><td><code>Python 3.11 or newer not found</code> or <code>[FAIL] Python</code></td><td>Install Python 3.11 or newer from python.org, tick <em>Add python.exe to PATH</em>, then open a new terminal</td></tr><tr><td><code>[FAIL] Gemini API key</code></td><td>Copy <code>.env.example</code> to <code>.env</code> and paste your AI Studio key</td></tr><tr><td><code>key rejected</code></td><td>Create a new key in AI Studio with a <strong>personal</strong> Gmail</td></tr><tr><td><code>quota hit</code></td><td>Wait a minute and run again</td></tr><tr><td><code>model not available</code></td><td>Update this folder (<code>git pull</code>, or download the ZIP again) and run again</td></tr><tr><td><code>no internet</code> or <code>unexpected reply</code></td><td>Check your connection; if the Wi-Fi has a login page, sign in first</td></tr><tr><td><code>Roll number or setup code is wrong</code></td><td>Copy both again from your Team page</td></tr><tr><td><code>Setup check locked</code></td><td>Too many wrong codes: wait an hour, or ask an organizer</td></tr><tr><td><code>Platform not live yet</code></td><td>Your laptop is ready. Once registration opens, update this folder (git pull, or download the ZIP again) and run again</td></tr><tr><td><code>running scripts is disabled</code></td><td>Use the full command above, starting with <code>powershell -ExecutionPolicy Bypass</code></td></tr></tbody></table></div>
 </main>
 <footer><div class="wrap">GDG On Campus CVR · Agentic AI team and Cybersecurity team · CB Lab, 1st floor · Dec 22–23, 2026</div></footer>
 </body>

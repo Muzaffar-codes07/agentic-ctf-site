@@ -1,0 +1,24 @@
+"""The setup guide must match what the starter repo's check script really says and needs."""
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def page(name):
+    return (ROOT / name).read_text(encoding="utf-8")
+
+
+def test_python_floor_is_3_11_everywhere():
+    for name in ("setup.html", "faq.html", "index.html"):
+        assert "3.10" not in page(name), name
+    assert "Python 3.11 or newer" in page("setup.html")
+
+
+def test_windows_command_works_under_default_execution_policy():
+    assert r"powershell -ExecutionPolicy Bypass -File .\check.ps1 24B81A05MA K7Q2XM" in page("setup.html")
+
+
+def test_fix_table_covers_new_failure_messages():
+    setup = page("setup.html")
+    for text in ("model not available", "unexpected reply", "update this folder"):
+        assert text in setup, text
