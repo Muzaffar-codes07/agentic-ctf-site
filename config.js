@@ -1,7 +1,6 @@
-// The only place to change links. Update platformUrl after the platform deploys,
-// and helpGroupUrl once the WhatsApp help group exists.
+// The only place to change links. Set helpGroupUrl once the WhatsApp help group exists.
 window.CTF = {
-  platformUrl: "https://REPLACE-AFTER-DEPLOY.invalid",
+  platformUrl: "https://ctf-web-744436426679.asia-south1.run.app",
   helpGroupUrl: "",
   starterRepo: "https://github.com/Muzaffar-codes07/agent-day1",
 };
