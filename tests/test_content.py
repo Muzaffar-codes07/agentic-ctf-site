@@ -37,3 +37,12 @@ def test_fix_table_covers_new_failure_messages():
     setup = page("setup.html")
     for text in ("model not available", "unexpected reply", "update this folder"):
         assert text in setup, text
+
+
+def test_eligibility_says_regular_entry_only():
+    # Registration accepts only B81A roll numbers (no lateral entry), so the public
+    # eligibility text must say so before anyone signs in.
+    for name in ("index.html", "faq.html"):
+        text = page(name)
+        assert "B81A" in text, name
+        assert "lateral entry" in text.lower(), name
