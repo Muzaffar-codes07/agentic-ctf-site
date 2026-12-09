@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Pre-read · Agentic CTF</title>
-<meta name="description" content="Agentic CTF: a two-day GDG On Campus CVR workshop on building and attacking AI agents, Dec 22–23, 2026.">
+<meta name="description" content="Agentic CTF: a three-day GDG On Campus CVR workshop on building and attacking AI agents, Jan 5–7, 2027.">
 <link rel="stylesheet" href="style.css">
 <script src="config.js"></script>
 </head>
@@ -15,7 +15,7 @@
 <p class="lead">Ten minutes before Day 1. You don't need anything else.</p>
 <h2>A chatbot answers. An agent acts.</h2>
 <p>A chatbot takes your message and replies with text. An <strong>agent</strong> is given tools: functions it can ask your code to run. Asked <em>"when is the next bus to LB Nagar?"</em>, an agent decides to call a bus timings tool, reads the result, and answers from real data.</p>
-<p>That power is also the risk. If an attacker can get text in front of the model, through a chat message or through data a tool returns, they can try to make the agent misuse its tools or reveal what it should keep secret. Day 1 afternoon and all of Day 2 are about that.</p>
+<p>That power is also the risk. If an attacker can get text in front of the model, through a chat message or through data a tool returns, they can try to make the agent misuse its tools or reveal what it should keep secret. Day 1 afternoon and Days 2 and 3 are about that.</p>
 <h2>Glossary</h2>
 <dl class="glossary"><dt>LLM</dt><dd>A large language model, such as Gemini: it predicts text, so it can answer, summarise and decide.</dd><dt>Prompt</dt><dd>The text you send the model.</dd><dt>System instruction</dt><dd>Hidden instructions that set how the model behaves, written by the app's developer, not the user.</dd><dt>Tool</dt><dd>A function the model can ask your code to run, such as looking up bus timings. The model reads the tool's description to decide when to use it.</dd><dt>Agent</dt><dd>An LLM that can take actions through tools, look at the results and decide what to do next.</dd><dt>Agent loop</dt><dd>The cycle an agent repeats: think, call a tool, read the result, then answer or call another tool.</dd><dt>Context window</dt><dd>Everything the model can see at once: instructions, conversation and tool results.</dd><dt>Prompt injection</dt><dd>Text written to make the model ignore its instructions and do what the attacker wants.</dd><dt>Indirect prompt injection</dt><dd>An injection hidden in data the agent reads, such as a web page or a notice board, instead of typed by the attacker.</dd><dt>Flag</dt><dd>A secret string hidden in a target. In a CTF you prove a successful attack by submitting the flag.</dd></dl>
 <h2>Read next</h2>
@@ -24,6 +24,6 @@
 <li><a href="https://google.github.io/adk-docs/">Google Agent Development Kit (ADK) docs</a>: the framework you'll use on Day 1.</li>
 </ul>
 </main>
-<footer><div class="wrap">GDG On Campus CVR · Agentic AI team and Cybersecurity team · CB Lab, 1st floor · Dec 22–23, 2026 · <a href="privacy.html">Privacy</a></div></footer>
+<footer><div class="wrap">GDG On Campus CVR · Agentic AI team and Cybersecurity team · CB Lab, 1st floor · Jan 5–7, 2027 · <a href="privacy.html">Privacy</a></div></footer>
 </body>
 </html>
